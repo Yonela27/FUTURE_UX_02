@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Book your glow – interactive prototype</title>
+<meta name="claude:search" content="Clickable mobile prototype of a salon booking app in Durban. Tap through welcome, login, choose a service, pick a date and time, confirm with a deposit, and success. Warm cream and brown palette; resembles a Figma prototype for an appointment booking task.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#EFE8E0;--ink:#2E1F16;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2B2B2B;--ink:#F3E9DF}}
+:root[data-theme="dark"]{--bg:#2B2B2B;--ink:#F3E9DF}
+html,body{background:var(--bg);color:var(--ink)}
+body{margin:0;padding:16px 12px;display:flex;flex-direction:column;align-items:center;gap:12px;font-family:Arial,sans-serif}
+#cap{font:bold 13px Arial;letter-spacing:1px;margin:0}
+.scr{display:none}.scr.on{display:block}
+.ctl{display:flex;gap:10px}.ctl button{min-height:44px;padding:0 18px;border:1.5px solid var(--ink);border-radius:22px;background:transparent;color:var(--ink);font:bold 14px Arial;cursor:pointer}
+.ctl button:disabled{opacity:.4;cursor:default}
+[data-go],[data-svc],[data-day],[data-time],[data-back]{cursor:pointer}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Georgia,'Times New Roman',serif}
+.phone{width:390px;height:844px;background:#F9F3EE;border-radius:40px;overflow:hidden;position:relative;padding:20px 24px;color:#2E1F16}
+.status{display:flex;justify-content:space-between;font:bold 13px Arial}
+.top-label{text-align:center;font:11px Arial;letter-spacing:3px;color:#A67C52;margin-top:18px}
+.hero{height:380px;border-radius:24px;margin-top:16px;background:linear-gradient(180deg,#D9A679,#B07A4A);display:flex;align-items:flex-end;justify-content:center;position:relative;overflow:hidden}
+.hero-emoji{font-size:140px;margin-bottom:20px}
+.b1{position:absolute;top:16px;left:16px;background:#fff;padding:7px 12px;border-radius:20px;font:bold 12px Arial}
+.b2{position:absolute;top:16px;right:16px;background:#2E1F16;color:#fff;padding:7px 12px;border-radius:20px;font:12px Arial}
+h1{font-size:42px;line-height:42px;margin-top:22px;font-weight:400}
+h3{font-size:30px;font-weight:400;margin-top:22px;line-height:34px}
+.sub{font:15px/22px Arial;color:#6B5A4A;margin-top:10px}
+.steps{display:flex;gap:10px;margin-top:18px}
+.step{flex:1;background:#fff;border-radius:14px;padding:12px 8px;text-align:center}
+.step b{font:bold 18px Arial;display:block}
+.step span{font:11px Arial;color:#8A7A68}
+.btn{background:#2E1F16;color:#fff;text-align:center;padding:17px;border-radius:30px;margin-top:20px;font:bold 17px Arial}
+.btn.abs{position:absolute;left:24px;right:24px;bottom:28px;margin:0}
+.btn.alt{background:transparent;color:#2E1F16;border:1.5px solid #2E1F16}
+.login{text-align:center;font:14px Arial;color:#6B5A4A;margin-top:14px}
+.login b{color:#2E1F16}
+.progress{display:flex;gap:6px;margin-top:20px}
+.progress i{flex:1;height:4px;border-radius:2px;background:#E4D6C8}
+.progress i.on{background:#2E1F16}
+.card{background:#fff;border-radius:16px;padding:16px;margin-top:12px;display:flex;align-items:center;gap:14px;border:2px solid transparent;font-family:Arial}
+.card.sel{border-color:#2E1F16}
+.card .ic{width:48px;height:48px;border-radius:14px;background:#F1E2D3;display:flex;align-items:center;justify-content:center;font-size:24px}
+.card .t{flex:1}.card .t b{display:block;font-size:16px}.card .t span{font-size:12px;color:#8A7A68}
+.card .p{font-weight:bold;font-size:16px}
+.days{display:flex;gap:8px;margin-top:18px}
+.day{flex:1;background:#fff;border-radius:14px;padding:10px 0;text-align:center;font-family:Arial}
+.day span{font-size:11px;color:#8A7A68;display:block}.day b{font-size:18px}
+.day.sel{background:#2E1F16;color:#fff}.day.sel span{color:#D9C5B0}
+.lbl{font:bold 12px Arial;letter-spacing:2px;color:#A67C52;margin-top:22px}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.slot{background:#fff;border-radius:12px;padding:13px 0;text-align:center;font:14px Arial}
+.slot.sel{background:#2E1F16;color:#fff}.slot.off{color:#C2B5A6;text-decoration:line-through}
+.row2{display:flex;justify-content:space-between;font:15px Arial;padding:13px 0;border-bottom:1px solid #E4D6C8}
+.row2 span{color:#8A7A68}
+.sum{background:#fff;border-radius:18px;padding:6px 18px;margin-top:18px}
+.sum .row2:last-child{border:0}
+.note{font:13px/19px Arial;color:#6B5A4A;margin-top:14px}
+.tick{width:110px;height:110px;border-radius:50%;background:#2E1F16;color:#F9F3EE;font-size:56px;display:flex;align-items:center;justify-content:center;margin:90px auto 0}
+.center{text-align:center}
+.back{width:44px;height:44px;border-radius:22px;background:#fff;display:flex;align-items:center;justify-content:center;font:20px Arial;margin-top:14px}
+.fld{background:#fff;border:1.5px solid #E4D6C8;border-radius:14px;padding:15px 16px;margin-top:8px;display:flex;justify-content:space-between;font:15px Arial}
+.fld input{all:unset;flex:1;font:15px Arial;color:#2E1F16}
+.fld input::placeholder,.ph{color:#7A6A58}
+.fld .ph{font:15px Arial}.fld span.show{font:13px Arial;color:#6B5A4A}
+.forgot{text-align:right;font:13px Arial;color:#6B5A4A;margin-top:12px}
+.or{text-align:center;font:13px Arial;color:#7A6A58;margin-top:18px}
+</style></head>
+<body><p id="cap"></p><div id="stage"><section class="scr on" data-id="welcome" data-cap="Frame 1 – Book your glow"><div class="phone"><div class="status"><span>9:41</span><span>●●●</span></div><div class="top-label">YOUR MOMENT TO SHINE</div><div class="hero"><div class="b1">✨ 4.9 Rated</div><div class="b2">Durban</div><div class="hero-emoji">💇🏾‍♀️✨</div></div><h1>Book your<br><i>glow.</i></h1><p class="sub">Braids, nails &amp; weaves — booked in 3 taps, done by trusted stylists near you.</p><div class="steps"><div class="step"><b>1</b><span>Choose</span></div><div class="step"><b>2</b><span>Pick Time</span></div><div class="step"><b>3</b><span>Glow Up</span></div></div><div class="btn btn-get-started" data-go="service">Get Started →</div><div class="login">Already have an account? <b class="link-login" data-go="login">Login</b></div></div></section><section class="scr" data-id="login" data-cap="Frame 2 – Login"><div class="phone"><div class="status"><span>9:41</span><span>●●●</span></div><div class="back" data-go="welcome">←</div><div class="top-label" style="text-align:left;margin-top:22px">WELCOME BACK</div><h3>Log in to<br><i>your glow</i></h3><p class="sub">Use your email and password to manage your bookings.</p><div class="lbl">EMAIL</div><div class="fld"><input type="email" placeholder="you@example.com"></div><div class="lbl">PASSWORD</div><div class="fld"><input type="password" placeholder="Enter your password"><span class="show">Show</span></div><div class="forgot">Forgot password?</div><div class="btn btn-login" data-go="service">Log in →</div><div class="or">or</div><div class="btn alt btn-google" style="margin-top:12px" data-go="service">Continue with Google</div><div class="login" style="position:absolute;left:24px;right:24px;bottom:36px">New here? <b class="link-create" data-go="service">Create account</b></div></div></section><section class="scr" data-id="service" data-cap="Frame 3 – Choose service"><div class="phone"><div class="status"><span>9:41</span><span>●●●</span></div><div class="back" data-back="1" aria-label="Back">←</div><div class="progress"><i class="on"></i><i></i><i></i></div><div class="top-label" style="text-align:left;margin-top:22px">STEP 1 OF 3</div><h3>Choose your<br><i>service</i></h3><div class="card sel" data-svc="Knotless Braids|3 hours|R550|Thandi M."><div class="ic">💇🏾‍♀️</div><div class="t"><b>Knotless Braids</b><span>3 hrs · Thandi M. &amp; team</span></div><div class="p">R550</div></div><div class="card" data-svc="Gel Nails|1.5 hours|R280|Nail studio"><div class="ic">💅🏾</div><div class="t"><b>Gel Nails</b><span>1.5 hrs · Nail studio</span></div><div class="p">R280</div></div><div class="card" data-svc="Weave Install|2.5 hours|R650|Hair studio"><div class="ic">✨</div><div class="t"><b>Weave Install</b><span>2.5 hrs · Hair studio</span></div><div class="p">R650</div></div><div class="card" data-svc="Wash &amp; Style|1 hour|R220|Hair studio"><div class="ic">🌿</div><div class="t"><b>Wash &amp; Style</b><span>1 hr · Hair studio</span></div><div class="p">R220</div></div><div class="btn abs btn-continue" data-go="time">Continue →</div></div></section><section class="scr" data-id="time" data-cap="Frame 4 – Pick a time"><div class="phone"><div class="status"><span>9:41</span><span>●●●</span></div><div class="back" data-back="1" aria-label="Back">←</div><div class="progress"><i class="on"></i><i class="on"></i><i></i></div><div class="top-label" style="text-align:left;margin-top:22px">STEP 2 OF 3</div><h3>Pick a<br><i>time</i></h3><div class="days"><div class="day" data-day="Mon 14"><span>Mon</span><b>14</b></div><div class="day" data-day="Tue 15"><span>Tue</span><b>15</b></div><div class="day sel" data-day="Wed 16"><span>Wed</span><b>16</b></div><div class="day" data-day="Thu 17"><span>Thu</span><b>17</b></div><div class="day" data-day="Fri 18"><span>Fri</span><b>18</b></div></div><div class="lbl">MORNING</div><div class="slots"><div class="slot off">08:00</div><div class="slot " data-time="09:00">09:00</div><div class="slot sel" data-time="10:00">10:00</div></div><div class="lbl">AFTERNOON</div><div class="slots"><div class="slot " data-time="12:00">12:00</div><div class="slot off">13:00</div><div class="slot " data-time="14:00">14:00</div></div><p class="note"><span data-f="svc">Knotless Braids</span> takes about <span data-f="dur">3 hours</span>. Struck-through times are already booked.</p><div class="btn abs btn-continue" data-go="confirm">Continue →</div></div></section><section class="scr" data-id="confirm" data-cap="Frame 5 – Confirm booking"><div class="phone"><div class="status"><span>9:41</span><span>●●●</span></div><div class="back" data-back="1" aria-label="Back">←</div><div class="progress"><i class="on"></i><i class="on"></i><i class="on"></i></div><div class="top-label" style="text-align:left;margin-top:22px">STEP 3 OF 3</div><h3>Confirm your<br><i>booking</i></h3><div class="sum"><div class="row2"><span>Service</span><b data-f="svc">Knotless Braids</b></div><div class="row2"><span>Stylist</span><b data-f="sty">Thandi M.</b></div><div class="row2"><span>Date</span><b data-f="when">Wed 16, 10:00</b></div><div class="row2"><span>Duration</span><b data-f="dur">3 hours</b></div><div class="row2"><span>Where</span><b>12 Florida Road</b></div><div class="row2"><span>Total</span><b data-f="tot">R550</b></div></div><p class="note">A R100 deposit secures your slot. Free cancellation until 24 hours before.</p><div class="btn abs btn-pay" data-go="done">Pay R100 deposit &amp; book</div></div></section><section class="scr" data-id="done" data-cap="Frame 6 – Success"><div class="phone"><div class="status"><span>9:41</span><span>●●●</span></div><div class="tick">✓</div><div class="center"><h3>Your glow<br>is <i>booked!</i></h3><p class="sub">R100 deposit paid. We’ll send a reminder on the day.</p></div><div class="sum" style="margin-top:26px"><div class="row2"><span data-f="svc">Knotless Braids</span><b data-f="sty">Thandi M.</b></div><div class="row2"><span data-f="when">Wed 16, 10:00</span><b>12 Florida Road</b></div></div><div class="btn abs btn-view" style="bottom:92px" data-go="done">View My Booking</div><div class="btn abs alt btn-home" data-go="welcome">Back to Home</div></div></section></div>
+<div class="ctl"><button id="prev">← Previous screen</button><button id="rst">Restart</button></div>
+<script>
+const S={svc:'Knotless Braids',dur:'3 hours',tot:'R550',sty:'Thandi M.',day:'Wed 16',time:'10:00'};
+let cur='welcome',hist=[];
+const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)];
+function go(id,back){if(!back&&id!==cur)hist.push(cur);cur=id;$$('.scr').forEach(s=>{const on=s.dataset.id===id;s.classList.toggle('on',on);if(on)$('#cap').textContent=s.dataset.cap});
+S.when=S.day+', '+S.time;$$('[data-f]').forEach(e=>e.innerHTML=S[e.dataset.f]);$('#prev').disabled=!hist.length}
+function pick(el,sel){$$(sel,el.parentElement).forEach(x=>x.classList.remove('sel'));el.classList.add('sel')}
+document.addEventListener('click',e=>{const t=e.target;let el;
+if(el=t.closest('[data-svc]')){const[a,b,c,d]=el.dataset.svc.split('|');Object.assign(S,{svc:a,dur:b,tot:c,sty:d});pick(el,'.card')}
+else if(el=t.closest('[data-day]')){S.day=el.dataset.day;pick(el,'.day')}
+else if(el=t.closest('[data-time]')){S.time=el.dataset.time;$$('.slot').forEach(x=>x.classList.remove('sel'));el.classList.add('sel')}
+if(t.closest('[data-back]')&&hist.length){go(hist.pop(),1);return}
+if(el=t.closest('[data-go]')){if(el.dataset.go==='welcome')hist=[];go(el.dataset.go)}});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[tabindex]')){e.preventDefault();e.target.click()}});
+$$('[data-go],[data-svc],[data-day],[data-time],[data-back]').forEach(x=>{x.tabIndex=0;x.setAttribute('role','button')});
+$('#prev').onclick=()=>{if(hist.length)go(hist.pop(),1)};
+$('#rst').onclick=()=>{hist=[];go('welcome')};
+function fit(){const z=Math.min(1,(innerHeight-150)/844,(innerWidth-24)/390);$('#stage').style.zoom=Math.max(.4,z)}
+addEventListener('resize',fit);fit();go('welcome');
+</script></body></html>

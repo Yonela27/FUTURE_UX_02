@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=390"><title>Frame 5 – Confirm booking</title><style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Georgia,'Times New Roman',serif}
+.phone{width:390px;height:844px;background:#F9F3EE;border-radius:40px;overflow:hidden;position:relative;padding:20px 24px;color:#2E1F16}
+.status{display:flex;justify-content:space-between;font:bold 13px Arial}
+.top-label{text-align:center;font:11px Arial;letter-spacing:3px;color:#A67C52;margin-top:18px}
+.hero{height:380px;border-radius:24px;margin-top:16px;background:linear-gradient(180deg,#D9A679,#B07A4A);display:flex;align-items:flex-end;justify-content:center;position:relative;overflow:hidden}
+.hero-emoji{font-size:140px;margin-bottom:20px}
+.b1{position:absolute;top:16px;left:16px;background:#fff;padding:7px 12px;border-radius:20px;font:bold 12px Arial}
+.b2{position:absolute;top:16px;right:16px;background:#2E1F16;color:#fff;padding:7px 12px;border-radius:20px;font:12px Arial}
+h1{font-size:42px;line-height:42px;margin-top:22px;font-weight:400}
+h3{font-size:30px;font-weight:400;margin-top:22px;line-height:34px}
+.sub{font:15px/22px Arial;color:#6B5A4A;margin-top:10px}
+.steps{display:flex;gap:10px;margin-top:18px}
+.step{flex:1;background:#fff;border-radius:14px;padding:12px 8px;text-align:center}
+.step b{font:bold 18px Arial;display:block}
+.step span{font:11px Arial;color:#8A7A68}
+.btn{background:#2E1F16;color:#fff;text-align:center;padding:17px;border-radius:30px;margin-top:20px;font:bold 17px Arial}
+.btn.abs{position:absolute;left:24px;right:24px;bottom:28px;margin:0}
+.btn.alt{background:transparent;color:#2E1F16;border:1.5px solid #2E1F16}
+.login{text-align:center;font:14px Arial;color:#6B5A4A;margin-top:14px}
+.login b{color:#2E1F16}
+.progress{display:flex;gap:6px;margin-top:20px}
+.progress i{flex:1;height:4px;border-radius:2px;background:#E4D6C8}
+.progress i.on{background:#2E1F16}
+.card{background:#fff;border-radius:16px;padding:16px;margin-top:12px;display:flex;align-items:center;gap:14px;border:2px solid transparent;font-family:Arial}
+.card.sel{border-color:#2E1F16}
+.card .ic{width:48px;height:48px;border-radius:14px;background:#F1E2D3;display:flex;align-items:center;justify-content:center;font-size:24px}
+.card .t{flex:1}.card .t b{display:block;font-size:16px}.card .t span{font-size:12px;color:#8A7A68}
+.card .p{font-weight:bold;font-size:16px}
+.days{display:flex;gap:8px;margin-top:18px}
+.day{flex:1;background:#fff;border-radius:14px;padding:10px 0;text-align:center;font-family:Arial}
+.day span{font-size:11px;color:#8A7A68;display:block}.day b{font-size:18px}
+.day.sel{background:#2E1F16;color:#fff}.day.sel span{color:#D9C5B0}
+.lbl{font:bold 12px Arial;letter-spacing:2px;color:#A67C52;margin-top:22px}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.slot{background:#fff;border-radius:12px;padding:13px 0;text-align:center;font:14px Arial}
+.slot.sel{background:#2E1F16;color:#fff}.slot.off{color:#C2B5A6;text-decoration:line-through}
+.row2{display:flex;justify-content:space-between;font:15px Arial;padding:13px 0;border-bottom:1px solid #E4D6C8}
+.row2 span{color:#8A7A68}
+.sum{background:#fff;border-radius:18px;padding:6px 18px;margin-top:18px}
+.sum .row2:last-child{border:0}
+.note{font:13px/19px Arial;color:#6B5A4A;margin-top:14px}
+.tick{width:110px;height:110px;border-radius:50%;background:#2E1F16;color:#F9F3EE;font-size:56px;display:flex;align-items:center;justify-content:center;margin:90px auto 0}
+.center{text-align:center}
+.back{width:44px;height:44px;border-radius:22px;background:#fff;display:flex;align-items:center;justify-content:center;font:20px Arial;margin-top:14px}
+.fld{background:#fff;border:1.5px solid #E4D6C8;border-radius:14px;padding:15px 16px;margin-top:8px;display:flex;justify-content:space-between;font:15px Arial}
+.fld input{all:unset;flex:1;font:15px Arial;color:#2E1F16}
+.fld input::placeholder,.ph{color:#7A6A58}
+.fld .ph{font:15px Arial}.fld span.show{font:13px Arial;color:#6B5A4A}
+.forgot{text-align:right;font:13px Arial;color:#6B5A4A;margin-top:12px}
+.or{text-align:center;font:13px Arial;color:#7A6A58;margin-top:18px}
+html,body{width:390px;height:844px;background:transparent}</style></head>
+<body><div class="phone"><div class="status"><span>9:41</span><span>●●●</span></div><div class="back btn-back">←</div><div class="progress"><i class="on"></i><i class="on"></i><i class="on"></i></div><div class="top-label" style="text-align:left;margin-top:22px">STEP 3 OF 3</div><h3>Confirm your<br><i>booking</i></h3><div class="sum"><div class="row2"><span>Service</span><b>Knotless Braids</b></div><div class="row2"><span>Stylist</span><b>Thandi M.</b></div><div class="row2"><span>Date</span><b>Wed 16, 10:00</b></div><div class="row2"><span>Duration</span><b>3 hours</b></div><div class="row2"><span>Where</span><b>12 Florida Road</b></div><div class="row2"><span>Total</span><b>R550</b></div></div><p class="note">A R100 deposit secures your slot. Free cancellation until 24 hours before.</p><div class="btn abs btn-pay">Pay R100 deposit &amp; book</div></div></body></html>
