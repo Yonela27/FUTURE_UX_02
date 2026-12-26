@@ -1,4 +1,46 @@
 # Screens
+# Book Your Glow: appointment booking app UI
+
+Mobile app UI for booking salon appointments (braids, nails and weaves) in Durban.
+Task 2: Mobile App UI for Appointment Booking (UI/UX Design).
+
+**Figma design file:** [Glow salon on Figma](https://www.figma.com/design/GMswRc3Fhqt8hANnnggPdb/Glow-salon?node-id=0-1&p=f&t=sin4YYZQsUqUUFWA-0)
+
+**Figma interactive prototype:** [https://www.figma.com/proto/1L50L2hu1mN91PPQ94z925/FUTURE_UX_02_Booking_App?node-id=14-245&t=HEo9C9hB1I80BqTC-1&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=14%3A245&show-proto-sidebar=1]
+
+Author: Yonela Qumba
+Date: December 2026
+
+## Task requirements
+
+| Requirement | Where it is |
+|---|---|
+| Onboarding or login flow | Welcome and Login screens |
+| Service / specialist selection | Choose service screen (stylist shown on the cards and on Confirm) |
+| Date and time slot booking | Pick time screen |
+| Appointment confirmation | Confirm and Success screens |
+| Interactive prototype | Figma prototype link above, plus `index.html` |
+| Short design rationale | [design-rationale.md](design-rationale.md) |
+
+## User flow
+
+![User flow](user-flow-arrows.svg)
+
+Welcome → Login (Login link) or Choose service (Get Started) → Pick time → Confirm → Success → back to Welcome. Login, Choose service, Pick time and Confirm each have a back arrow to the previous screen.
+
+## Files
+
+- `1-Welcome` to `6-Success`: the six screens as `.html` and `.svg`
+- `index.html`: clickable HTML preview of the full flow
+- `design-rationale.md`: design rationale
+- `user-flow-arrows.svg`: user-flow diagram
+
+## Design
+
+- Size: 390 × 844 (iPhone 14), mobile-first
+- Palette: cream `#F9F3EE`, dark brown `#2E1F16`, clay `#A67C52`
+- Type: Georgia (headings), Arial (body)
+- Tools: Figma, HTML/SVG
 
 
 
