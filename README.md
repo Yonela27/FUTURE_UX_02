@@ -4,9 +4,9 @@
 Mobile app UI for booking salon appointments (braids, nails and weaves) in Durban.
 Task 2: Mobile App UI for Appointment Booking (UI/UX Design).
 
-**Figma design file:** [Glow salon on Figma]( https://www.figma.com/design/1L50L2hu1mN91PPQ94z925/FUTURE_UX_02_Booking_App?node-id=14-51&t=xP2OOU6cxtYwXScH-1 
 
-**Figma interactive prototype:** [https://www.figma.com/proto/1L50L2hu1mN91PPQ94z925/FUTURE_UX_02_Booking_App?node-id=14-245&t=HEo9C9hB1I80BqTC-1&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=14%3A245&show-proto-sidebar=1]
+
+**Figma interactive prototype:** [https://www.figma.com/proto/I65UGjOkxIsK4Y73HRneyX/Glow-salon?node-id=3-2&p=f&t=FQpUAdFZKa6K6XMi-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=3%3A2]
 
 Author: Yonela Qumba
 Date: December 2026
